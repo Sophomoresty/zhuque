@@ -119,7 +119,6 @@ async function doDetect(req) {
   const t0 = Date.now();
   await ensureBrowser();
   if (page.isClosed()) { ctx = null; await ensureBrowser(); }
-  await bringToFront(); // ensure visible while typing/clicking
   if (!page.url().startsWith('https://matrix.tencent.com')) {
     await loadPage();
   } else {
@@ -127,6 +126,7 @@ async function doDetect(req) {
     await page.waitForSelector('button.submit-btn, textarea', { timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(1000);
   }
+  await minimize(); // keep the window out of the way until a captcha needs the user
   const ta = await clearExamples();
   await ta.fill(text);
   await page.waitForTimeout(300);
@@ -169,6 +169,7 @@ async function doDetect(req) {
   active = null;
   if (!outcome) outcome = { ok: false, error: 'timeout', message: '检测超时' };
   outcome.elapsed_ms = Date.now() - t0;
+  await minimize().catch(() => {});
   return outcome;
 }
 
