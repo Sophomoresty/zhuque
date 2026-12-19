@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zhuque"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tencent Zhuque AI detection CLI — text and image, batch serial, auto-cooldown"
 requires-python = ">=3.10"
 dependencies = [
@@ -26,3 +26,4 @@ include = ["zhuque*", "matrix_ai_cli*"]
 
 [tool.setuptools.package-data]
 matrix_ai_cli = ["*.js"]
+zhuque = ["*.mjs"]

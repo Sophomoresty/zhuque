@@ -188,6 +188,13 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if checks["ok"] else 1
 
 
+
+def cmd_web(args):
+    from .server import serve
+    serve(port=args.port)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(prog="zhuque", description="Tencent Zhuque AI detection")
     sub = parser.add_subparsers(dest="command")
@@ -205,6 +212,10 @@ def main():
 
     p_doc = sub.add_parser("doctor", help="Verify environment")
     p_doc.set_defaults(func=cmd_doctor)
+
+    p_web = sub.add_parser("web", help="Run local HTTP server backed by the real Zhuque web page")
+    p_web.add_argument("--port", type=int, default=0, help="listen port (default: auto-pick a free 5-digit port)")
+    p_web.set_defaults(func=cmd_web)
 
     args = parser.parse_args()
     if not args.command:
